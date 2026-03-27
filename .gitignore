@@ -22,7 +22,11 @@ dist/
 .vscode/
 .idea/
 .emacs/
+
 .nvim/
+*~
+.*.sw?
+.cache
 
 # Database
 *.sqlite3
