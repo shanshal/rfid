@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import os
+import sys
 import time
 from pathlib import Path
 
@@ -21,7 +22,14 @@ def on_connect(client, userdata, flags, reason_code, properties):
     print(f"Subscribed to '{TOPIC}'. Waiting for message...")
 
 
+def emit_scan_sound():
+    sys.stdout.write("\a")
+    sys.stdout.flush()
+
+
 def on_message(client, userdata, msg):
+    if msg.topic.endswith("/scan"):
+        emit_scan_sound()
     print(msg.payload.decode())
 
 
