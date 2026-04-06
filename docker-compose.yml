@@ -1,0 +1,53 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    container_name: college-backend
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: College Backend API
+      APP_VERSION: 0.1.0
+      API_V1_PREFIX: /api/v1
+      DEBUG: "false"
+      CORS_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      MQTT_ENABLED: "true"
+      MQTT_HOST: host.docker.internal
+      MQTT_PORT: "1883"
+      MQTT_TOPIC: rfid/#
+      MQTT_TOPIC_SCAN: rfid/scan
+      MQTT_TOPIC_STATUS: rfid/status
+      MQTT_CLIENT_ID: college-backend-consumer
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./rfid-tracker-frontend
+      dockerfile: Dockerfile
+    container_name: college-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_URL: http://localhost:8000/api/v1
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  # Future database placeholder:
+  # db:
+  #   image: postgres:16-alpine
+  #   container_name: college-db
+  #   environment:
+  #     POSTGRES_DB: college
+  #     POSTGRES_USER: college
+  #     POSTGRES_PASSWORD: change-me
+  #   volumes:
+  #     - db_data:/var/lib/postgresql/data
+  #   ports:
+  #     - "5432:5432"
+
+# volumes:
+#   db_data:

@@ -1,0 +1,8 @@
+.git
+.gitignore
+venv
+__pycache__
+*.pyc
+.env
+rfid-tracker-frontend/node_modules
+rfid-tracker-frontend/dist
